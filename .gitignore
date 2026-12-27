@@ -1,0 +1,13 @@
+# Build outputs and generated binaries
+artifacts/
+**/bin/
+**/obj/
+QRch.Setup/Resources/payload.zip
+
+# Visual Studio / Rider / OS files
+.vs/
+.idea/
+*.user
+*.suo
+Thumbs.db
+desktop.ini

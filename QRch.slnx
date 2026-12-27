@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="QRch.Setup/QRch.Setup.csproj" />
+  <Project Path="QRch/QRch.csproj" />
+</Solution>

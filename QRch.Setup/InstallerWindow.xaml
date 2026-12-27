@@ -1,0 +1,204 @@
+<Window x:Class="QRch.Setup.InstallerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="QRch Setup"
+        Icon="Assets/app.ico"
+        Width="560" Height="560" MinWidth="480" MinHeight="520"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResize"
+        Background="#0B1120" FontFamily="{StaticResource UiFont}" Foreground="#F1F5F9">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="Accent" Color="#6366F1" />
+        <SolidColorBrush x:Key="Muted" Color="#94A3B8" />
+        <Style x:Key="PrimaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource Accent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="18,11" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#4F46E5" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#312E81" />
+                                <Setter Property="Foreground" Value="#A5B4FC" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SecondaryBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B" />
+            <Setter Property="Foreground" Value="#E2E8F0" />
+            <Setter Property="FontSize" Value="13.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="14,10" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderBrush" Value="#3B4A61" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A394F" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#64748B" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="28">
+        <Border Background="#151F32" BorderBrush="#263449" BorderThickness="1" CornerRadius="18" Padding="28">
+            <Border.Effect>
+                <DropShadowEffect Color="#000000" BlurRadius="28" ShadowDepth="3" Opacity="0.4" />
+            </Border.Effect>
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="20" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="20" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="44" Height="44" CornerRadius="12" Background="{StaticResource Accent}" Margin="0,0,12,0">
+                        <Viewbox Width="24" Height="24">
+                            <Path Fill="White" Data="M3,3 H9 V9 H3 Z M5,5 V7 H7 V5 Z M15,3 H21 V9 H15 Z M17,5 V7 H19 V5 Z M3,15 H9 V21 H3 Z M5,17 V19 H7 V17 Z M11,3 H13 V7 H11 Z M11,11 H13 V13 H11 Z M15,11 H17 V13 H15 Z M19,11 H21 V15 H19 Z M11,15 H15 V17 H11 Z M17,15 H21 V17 H17 Z M11,19 H13 V21 H11 Z M15,19 H17 V21 H15 Z M19,17 H21 V21 H19 Z" />
+                        </Viewbox>
+                    </Border>
+                    <StackPanel>
+                        <TextBlock Text="Install QRch" FontSize="20" FontWeight="Bold" Foreground="#F8FAFC" />
+                        <TextBlock Text="Version 1.0.0  •  100% offline, no telemetry" FontSize="12" Foreground="{StaticResource Muted}" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+
+                <Border x:Name="ExistingBanner" Grid.Row="1" Margin="0,16,0,0" CornerRadius="10"
+                        Background="#1E1B4B" BorderBrush="#4338CA" BorderThickness="1" Padding="12,10"
+                        Visibility="Collapsed">
+                    <TextBlock x:Name="ExistingText" FontSize="12.5" Foreground="#C7D2FE" TextWrapping="Wrap" />
+                </Border>
+
+                <TextBlock Grid.Row="3" Text="Install location" FontSize="13" FontWeight="SemiBold" Foreground="#CBD5E1" Margin="0,0,0,8" />
+                <Grid Grid.Row="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="PathBox" Grid.Column="0" Height="42" Padding="12,0" VerticalContentAlignment="Center"
+                             FontSize="13" Foreground="#F8FAFC" CaretBrush="#818CF8"
+                             BorderBrush="#3B4A61" BorderThickness="1.5">
+                        <TextBox.Style>
+                            <Style TargetType="TextBox">
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="TextBox">
+                                            <Border Background="#0F172A" BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
+                                                <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center"
+                                                              Margin="{TemplateBinding Padding}" />
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsKeyboardFocused" Value="True">
+                                                    <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+                    <Button x:Name="BrowseButton" Grid.Column="2" Style="{StaticResource SecondaryBtn}"
+                            Content="Browse..." VerticalAlignment="Stretch" Click="BrowseButton_Click" />
+                </Grid>
+
+                <StackPanel Grid.Row="5" Margin="0,18,0,0">
+                    <CheckBox x:Name="StartMenuCheck" Content="Create a Start Menu shortcut" IsChecked="True"
+                              Margin="0,0,0,10" FontSize="13.5" Foreground="#CBD5E1" />
+                    <CheckBox x:Name="DesktopCheck" Content="Create a Desktop shortcut" IsChecked="False"
+                              FontSize="13.5" Foreground="#CBD5E1" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="6" Margin="0,18,0,0">
+                    <ProgressBar x:Name="ProgressBar" Height="8" Minimum="0" Maximum="100" Value="0"
+                                 Foreground="{StaticResource Accent}" Background="#0F172A" BorderThickness="0"
+                                 Visibility="Collapsed" />
+                    <TextBlock x:Name="StatusText" Margin="0,8,0,0" FontSize="12.5" Foreground="{StaticResource Muted}"
+                               TextWrapping="Wrap" Text="No admin rights required. Click Install to begin." />
+                </StackPanel>
+
+                <Grid Grid.Row="8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="10" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Button x:Name="UninstallButton" Grid.Column="0" Style="{StaticResource SecondaryBtn}"
+                            Content="Uninstall" Visibility="Collapsed" Click="UninstallButton_Click" />
+                    <Button x:Name="InstallButton" Grid.Column="2" Style="{StaticResource PrimaryBtn}"
+                            Content="Install" MinWidth="120" Click="InstallButton_Click" />
+                    <Button x:Name="CancelButton" Grid.Column="4" Style="{StaticResource SecondaryBtn}"
+                            Content="Close" MinWidth="80" Click="CancelButton_Click" />
+                </Grid>
+
+                <TextBlock Grid.Row="9" Margin="0,16,0,0" FontSize="11.5" Foreground="#64748B"
+                           Text="Includes the .NET 10 runtime — nothing else to download or install." />
+
+                <Grid x:Name="SuccessPanel" Grid.Row="11" Margin="0,18,0,0" Visibility="Collapsed">
+                    <Border Background="#0A2E28" BorderBrush="#115E59" BorderThickness="1" CornerRadius="10" Padding="14">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="QRch is ready!" FontSize="14" FontWeight="SemiBold" Foreground="#6EE7B7" />
+                                <TextBlock Text="Launch it from the Start Menu, Desktop shortcut, or the button beside."
+                                           FontSize="12" Foreground="#A7F3D0" Margin="0,3,0,0" TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button x:Name="LaunchButton" Grid.Column="1" Style="{StaticResource PrimaryBtn}"
+                                    Content="Launch" Margin="12,0,0,0" Click="LaunchButton_Click" />
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Border>
+    </ScrollViewer>
+</Window>

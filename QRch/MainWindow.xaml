@@ -1,0 +1,327 @@
+<Window x:Class="QRch.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QRch"
+        mc:Ignorable="d"
+        Title="QRch — Link to QR"
+        Icon="Assets/app.ico"
+        Width="880" Height="620"
+        MinWidth="500" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="#0B1120"
+        FontFamily="{StaticResource UiFont}"
+        Foreground="#F1F5F9"
+        SizeChanged="Window_SizeChanged"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Window.Resources>
+        <SolidColorBrush x:Key="AccentBrush" Color="#6366F1" />
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#4F46E5" />
+        <SolidColorBrush x:Key="AccentPressedBrush" Color="#4338CA" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#94A3B8" />
+        <SolidColorBrush x:Key="CardBorderBrush" Color="#263449" />
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="18,12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentHoverBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource AccentPressedBrush}" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Background" Value="#312E81" />
+                                <Setter Property="Foreground" Value="#A5B4FC" />
+                                <Setter Property="Opacity" Value="0.7" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#818CF8" BlurRadius="0" ShadowDepth="0" Opacity="0.8" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#1E293B" />
+            <Setter Property="Foreground" Value="#E2E8F0" />
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Padding" Value="18,12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="BorderBrush" Value="#3B4A61" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#2A394F" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#64748B" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#334155" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                                <Setter Property="Cursor" Value="Arrow" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#151F32" />
+            <Setter Property="BorderBrush" Value="{StaticResource CardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="18" />
+            <Setter Property="Padding" Value="28" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#000000" BlurRadius="28" ShadowDepth="3" Opacity="0.4" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Focusable="False" Padding="28">
+        <Grid x:Name="RootGrid" MaxWidth="960" VerticalAlignment="Stretch">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="EditorColumn" Width="*" />
+                <ColumnDefinition x:Name="PreviewColumn" Width="320" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition x:Name="TopRow" Height="*" />
+                <RowDefinition x:Name="BottomRow" Height="0" />
+            </Grid.RowDefinitions>
+
+            <!-- Editor / controls card -->
+            <Border x:Name="EditorCard" Style="{StaticResource CardStyle}"
+                    Grid.Column="0" Grid.Row="0" Margin="0,0,24,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="24" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="18" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Brand header -->
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="40" Height="40" CornerRadius="11" Background="{StaticResource AccentBrush}"
+                                Margin="0,0,12,0">
+                            <Viewbox Width="22" Height="22">
+                                <Path Fill="White" Data="M3,3 H9 V9 H3 Z M5,5 V7 H7 V5 Z M15,3 H21 V9 H15 Z M17,5 V7 H19 V5 Z M3,15 H9 V21 H3 Z M5,17 V19 H7 V17 Z M11,3 H13 V7 H11 Z M11,11 H13 V13 H11 Z M15,11 H17 V13 H15 Z M19,11 H21 V15 H19 Z M11,15 H15 V17 H11 Z M17,15 H21 V17 H17 Z M11,19 H13 V21 H11 Z M15,19 H17 V21 H15 Z M19,17 H21 V21 H19 Z" />
+                            </Viewbox>
+                        </Border>
+                        <TextBlock Text="QRch" FontSize="20" FontWeight="Bold"
+                                   VerticalAlignment="Center" Foreground="#F8FAFC" />
+                        <Border CornerRadius="999" Background="#312E81" Padding="9,3" Margin="10,0,0,0"
+                                VerticalAlignment="Center">
+                            <TextBlock Text="Offline" FontSize="11" FontWeight="SemiBold" Foreground="#C7D2FE" />
+                        </Border>
+                    </StackPanel>
+
+                    <TextBlock Grid.Row="1" Margin="0,14,0,0" FontSize="13.5" Foreground="{StaticResource MutedBrush}"
+                               Text="Turn any link into a crisp QR code as you type. No uploads, no tracking." />
+
+                    <!-- Input -->
+                    <TextBlock Grid.Row="3" Text="Link or website" FontSize="13" FontWeight="SemiBold"
+                               Foreground="#CBD5E1" Margin="0,0,0,8" />
+
+                    <Grid Grid.Row="4">
+                        <TextBox x:Name="UrlTextBox" MinHeight="52" FontSize="16" Padding="14,0"
+                                 VerticalContentAlignment="Center" TextWrapping="NoWrap"
+                                 BorderBrush="#3B4A61" BorderThickness="1.5" Background="#0F172A"
+                                 Foreground="#F8FAFC" CaretBrush="#818CF8"
+                                 AutomationProperties.Name="Link or website"
+                                 TextChanged="UrlTextBox_TextChanged">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="TextBox">
+                                                <Border x:Name="Bd" Background="{TemplateBinding Background}"
+                                                        BorderBrush="{TemplateBinding BorderBrush}"
+                                                        BorderThickness="{TemplateBinding BorderThickness}"
+                                                        CornerRadius="10">
+                                                    <ScrollViewer x:Name="PART_ContentHost"
+                                                                  VerticalAlignment="Center"
+                                                                  Margin="{TemplateBinding Padding}" />
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                                        <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+                        <TextBlock x:Name="PlaceholderText" Text="example.com  or  https://example.com"
+                                   FontSize="15" Foreground="#64748B" Margin="16,0,0,0"
+                                   VerticalAlignment="Center" IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed" />
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=UrlTextBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+
+                    <Grid Grid.Row="5" Margin="0,9,0,0">
+                        <TextBlock Text="Missing https://? We add it for you." FontSize="12"
+                                   Foreground="{StaticResource MutedBrush}" />
+                        <TextBlock x:Name="ByteCountText" Text="0 / 2,331 bytes" FontSize="12"
+                                   Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Right" />
+                    </Grid>
+
+                    <!-- Friendly status banner -->
+                    <Border x:Name="StatusBanner" Grid.Row="6" Margin="0,18,0,0" CornerRadius="10"
+                            Background="#162033" Padding="12,11" BorderThickness="1" BorderBrush="#2B3A51">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Ellipse x:Name="StatusDot" Grid.Column="0" Width="8" Height="8"
+                                     Fill="#64748B" VerticalAlignment="Center" Margin="0,0,10,0" />
+                            <TextBlock x:Name="StatusText" Grid.Column="1" FontSize="12.5"
+                                       Foreground="#CBD5E1" TextWrapping="Wrap"
+                                       Text="Type or paste a link above — your QR code will appear as you type." />
+                        </Grid>
+                    </Border>
+
+                    <!-- Action buttons -->
+                    <Grid Grid.Row="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button x:Name="SaveButton" Grid.Column="0" Style="{StaticResource PrimaryButton}"
+                                IsEnabled="False" Click="SaveButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M12,3 V12 M8,9 L12,13 L16,9 M4,15 V18 A1,1 0 0,0 5,19 H19 A1,1 0 0,0 20,18 V15"
+                                      Stroke="White" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" Width="18" Height="18" Margin="0,0,8,0"
+                                      VerticalAlignment="Center" Stretch="Uniform" />
+                                <TextBlock Text="Save as PNG" />
+                            </StackPanel>
+                        </Button>
+                        <Button x:Name="CopyButton" Grid.Column="2" Style="{StaticResource SecondaryButton}"
+                                IsEnabled="False" Click="CopyButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M8,8 V5 A1,1 0 0,1 9,4 H19 A1,1 0 0,1 20,5 V15 A1,1 0 0,1 19,16 H16 M5,8 H15 A1,1 0 0,1 16,9 V19 A1,1 0 0,1 15,20 H5 A1,1 0 0,1 4,19 V9 A1,1 0 0,1 5,8 Z"
+                                      Stroke="#CBD5E1" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                      StrokeLineJoin="Round" Width="18" Height="18" Margin="0,0,8,0"
+                                      VerticalAlignment="Center" Stretch="Uniform" />
+                                <TextBlock Text="Copy to clipboard" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <TextBlock Grid.Row="10" FontSize="11.5" Foreground="#64748B" TextWrapping="Wrap"
+                               Text="Generated locally with QRCoder • No network requests, redirects, or telemetry" />
+                </Grid>
+            </Border>
+
+            <!-- Preview card -->
+            <Border x:Name="PreviewCard" Style="{StaticResource CardStyle}"
+                    Grid.Column="1" Grid.Row="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="16" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0">
+                        <TextBlock Text="Preview" FontSize="14" FontWeight="SemiBold" Foreground="#CBD5E1"
+                                   VerticalAlignment="Center" />
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                            <Ellipse x:Name="LiveDot" Width="7" Height="7" Fill="#64748B" Margin="0,0,6,0" />
+                            <TextBlock x:Name="LiveLabel" Text="Waiting" FontSize="11.5" Foreground="{StaticResource MutedBrush}" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Border Grid.Row="2" Background="#0F172A" BorderBrush="#2B3A51" BorderThickness="1"
+                            CornerRadius="14" Padding="14">
+                        <Grid>
+                            <Image x:Name="QrImage" Stretch="Uniform" MaxWidth="260" MaxHeight="260"
+                                   RenderOptions.BitmapScalingMode="HighQuality" />
+                            <StackPanel x:Name="PlaceholderPanel" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Width="84" Height="84" CornerRadius="16" Background="#162033"
+                                        BorderBrush="#324155" BorderThickness="1" HorizontalAlignment="Center">
+                                    <Viewbox Width="46" Height="46">
+                                        <Path Fill="#475569" Data="M3,3 H10 V10 H3 Z M5,5 V8 H8 V5 Z M18,3 H25 V10 H18 Z M20,5 V8 H23 V5 Z M3,18 H10 V25 H3 Z M5,20 V23 H8 V20 Z M12,3 H15 V8 H12 Z M12,12 H15 V15 H12 Z M18,12 H21 V15 H18 Z M24,12 H27 V18 H24 Z M12,18 H18 V21 H12 Z M21,18 H27 V21 H21 Z M12,24 H15 V27 H12 Z M18,24 H21 V27 H18 Z M24,21 H27 V27 H24 Z" />
+                                    </Viewbox>
+                                </Border>
+                                <TextBlock x:Name="PlaceholderTitle" Text="Your QR code will appear here"
+                                           Margin="0,14,0,0" FontSize="13" FontWeight="SemiBold"
+                                           Foreground="#CBD5E1" HorizontalAlignment="Center" />
+                                <TextBlock x:Name="PlaceholderHint" Text="Start typing a link on the left"
+                                           Margin="0,4,0,0" FontSize="11.5" Foreground="#94A3B8"
+                                           HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <StackPanel Grid.Row="4">
+                        <TextBlock Text="Encoded link" FontSize="11" FontWeight="SemiBold"
+                                   Foreground="#64748B" Margin="0,0,0,4" />
+                        <TextBlock x:Name="EncodedText" Text="—" FontSize="12.5" Foreground="#CBD5E1"
+                                   TextTrimming="CharacterEllipsis" ToolTip="" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Window>
